@@ -1,0 +1,14 @@
+
+numpy
+pandas==2.2.3
+scikit-learn
+xgboost
+tensorflow
+matplotlib
+seaborn
+plotly
+streamlit
+jupyter
+pyyaml
+joblib
+tqdm

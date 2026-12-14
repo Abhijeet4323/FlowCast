@@ -1,0 +1,50 @@
+
+import os
+import joblib
+import numpy as np
+import pandas as pd
+
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.svm import LinearSVR
+from xgboost import XGBRegressor
+
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+
+# ==========================================
+# 1. CONFIGURATION
+# ==========================================
+
+DATA_PATH = "data/processed/traffic_features.csv"
+MODEL_DIR = "models"
+REPORT_DIR = "reports"
+
+os.makedirs(MODEL_DIR, exist_ok=True)
+os.makedirs(REPORT_DIR, exist_ok=True)
+
+TARGET = "traffic_volume"
+TEST_START_DATE = "2025-05-01"
+
+RANDOM_STATE = 42
+
+
+# ==========================================
+# 2. LOAD DATA
+# ==========================================
+
+print("\n========== FLOWCAST CLASSICAL ML ==========")
+print("\nLoading feature dataset...")
+
+df = pd.read_csv(DATA_PATH)
+
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+# Standardize equivalent weather labels
+df["weather_condition"] = df["weather_condition"].replace({
+    "Rainy": "Rain",

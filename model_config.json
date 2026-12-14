@@ -1,0 +1,21 @@
+{
+    "sequence_length": 48,
+    "input_size": 10,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "input_columns": [
+        "traffic_volume",
+        "avg_speed",
+        "occupancy",
+        "temperature",
+        "rainfall",
+        "visibility",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos"
+    ],
+    "best_model": "GRU",
+    "test_samples": 7973
+}
